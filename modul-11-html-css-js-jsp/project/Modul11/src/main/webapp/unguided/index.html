@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Eksperimen Model</title>
+
+  <!-- Font opsional; jika offline, browser otomatis memakai font cadangan di style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-halaman">
+    <h1>Hasil Eksperimen Model</h1>
+    <p class="keterangan-header">Evaluasi tiga model klasifikasi pada data uji</p>
+  </header>
+
+  <main class="kontainer">
+
+    <!-- ===== Tabel perbandingan ===== -->
+    <section class="kartu">
+      <h2>Perbandingan Model Klasifikasi</h2>
+
+      <div class="tabel-bungkus">
+        <table id="tabel-model">
+          <caption class="sr-only">Akurasi, presisi, dan recall tiga model klasifikasi</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Model</th>
+              <th scope="colgroup" colspan="3">Metrik Evaluasi (%)</th>
+            </tr>
+            <tr>
+              <th scope="col">Akurasi</th>
+              <th scope="col">Presisi</th>
+              <th scope="col">Recall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Logistic Regression</th>
+              <td>82</td>
+              <td>80</td>
+              <td>78</td>
+            </tr>
+            <tr>
+              <th scope="row">Decision Tree</th>
+              <td>85</td>
+              <td>83</td>
+              <td>84</td>
+            </tr>
+            <tr id="baris-terbaik">
+              <th scope="row">Random Forest</th>
+              <td>91</td>
+              <td>90</td>
+              <td>89</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Kesimpulan</h3>
+      <ul class="daftar-kesimpulan">
+        <li>Model <span class="tanda-terbaik">terbaik</span> adalah Random Forest, unggul di akurasi, presisi, dan recall.</li>
+        <li>Recall terendah dimiliki Logistic Regression, yaitu 78%.</li>
+      </ul>
+
+      <p class="tautan-docs">
+        Pelajari lebih lanjut di
+        <a href="https://scikit-learn.org" target="_blank" rel="noopener noreferrer">dokumentasi scikit-learn</a>.
+      </p>
+    </section>
+
+    <!-- ===== Ringkasan dari JavaScript ===== -->
+    <section class="kartu ringkasan">
+      <h3>Ringkasan Otomatis</h3>
+      <p id="rata-rata"></p>
+      <p id="model-terbaik"></p>
+    </section>
+
+    <!-- ===== Form pencarian ===== -->
+    <section class="kartu">
+      <form class="kotak-form" action="#" method="post">
+        <h3>Cari Model</h3>
+
+        <div class="baris-form">
+          <label for="nama-model">Nama model</label>
+          <input type="text" id="nama-model" name="nama_model" placeholder="Contoh: Random Forest">
+        </div>
+
+        <fieldset class="baris-form">
+          <legend>Metrik</legend>
+          <div class="pilihan-radio">
+            <div>
+              <input type="radio" id="metrik-akurasi" name="metrik" value="akurasi">
+              <label for="metrik-akurasi">Akurasi</label>
+            </div>
+            <div>
+              <input type="radio" id="metrik-presisi" name="metrik" value="presisi">
+              <label for="metrik-presisi">Presisi</label>
+            </div>
+            <div>
+              <input type="radio" id="metrik-recall" name="metrik" value="recall">
+              <label for="metrik-recall">Recall</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="baris-form">
+          <label for="jenis-data">Jenis data</label>
+          <select id="jenis-data" name="jenis_data">
+            <option value="training">Training</option>
+            <option value="validasi">Validasi</option>
+            <option value="testing" selected>Testing</option>
+          </select>
+        </div>
+
+        <div class="aksi-form">
+          <button type="reset" class="tombol tombol-sekunder">Reset</button>
+          <button type="submit" class="tombol tombol-utama">Cari</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer-halaman">
+    <p>Unguided Modul 11 &middot; HTML, CSS, JavaScript &amp; JSP</p>
+  </footer>
+
+  <script>
+    // 1. Simpan akurasi ketiga model dalam sebuah array
+    var akurasiModel = [82, 85, 91];
+
+    // 2. Fungsi menerima array dan mengembalikan rata-rata (memakai perulangan)
+    function hitungRataRata(daftarAngka) {
+      var total = 0;
+      for (var i = 0; i < daftarAngka.length; i++) {
+        total += daftarAngka[i];
+      }
+      return total / daftarAngka.length;
+    }
+
+    // 3. Tampilkan rata-rata pada halaman dalam sebuah kalimat
+    var rataRata = hitungRataRata(akurasiModel);
+    document.getElementById("rata-rata").textContent =
+      "Rata-rata akurasi: " +
+      rataRata.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "%";
+
+    // 4. Simpan data model terbaik dalam sebuah objek, lalu tampilkan namanya
+    var modelTerbaik = {
+      nama: "Random Forest",
+      akurasi: 91
+    };
+    document.getElementById("model-terbaik").textContent =
+      "Model terbaik: " + modelTerbaik.nama;
+
+    // Cadangan: hasil juga tampil di Console browser
+    console.log("Rata-rata akurasi:", rataRata);
+    console.log("Model terbaik:", modelTerbaik.nama);
+  </script>
+</body>
+</html>
